@@ -1,0 +1,6 @@
+{
+  "name": "HoopsScore Basketball Scoreboard",
+  "description": "A lightweight, mobile-first basketball scoreboard for tracking scores, quarters, and game history with local storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
