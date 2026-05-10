@@ -52,8 +52,8 @@ export default function App() {
   };
 
   const startNewGame = (aName: string, bName: string) => {
-    setTeamA({ name: aName || 'Team A', score: 0 });
-    setTeamB({ name: bName || 'Team B', score: 0 });
+    setTeamA({ name: aName.trim() || 'Team A', score: 0 });
+    setTeamB({ name: bName.trim() || 'Team B', score: 0 });
     resetGame();
     setCurrentScreen('scoreboard');
   };
@@ -120,8 +120,8 @@ export default function App() {
 // --- SUB-COMPONENTS ---
 
 function SetupScreen({ onStart, onViewHistory }: { onStart: (a: string, b: string) => void, onViewHistory: () => void, key?: string }) {
-  const [a, setA] = useState('Home');
-  const [b, setB] = useState('Away');
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
 
   return (
     <motion.div 
@@ -139,24 +139,24 @@ function SetupScreen({ onStart, onViewHistory }: { onStart: (a: string, b: strin
 
       <div className="w-full space-y-4 mb-8">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-neutral-500 mb-2 ml-1">Team A (Home)</label>
+          <label className="block text-xs font-bold uppercase tracking-widest text-neutral-500 mb-2 ml-1 text-left w-full">Team A Name</label>
           <input 
             type="text" 
             value={a} 
             onChange={(e) => setA(e.target.value)}
             className="w-full bg-neutral-900 border-2 border-neutral-800 rounded-2xl p-4 text-lg font-bold focus:border-orange-500 focus:outline-none transition-colors"
-            placeholder="Enter Team A name"
+            placeholder="Enter Team A"
             id="team-a-input"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-neutral-500 mb-2 ml-1">Team B (Away)</label>
+          <label className="block text-xs font-bold uppercase tracking-widest text-neutral-500 mb-2 ml-1 text-left w-full">Team B Name</label>
           <input 
             type="text" 
             value={b} 
             onChange={(e) => setB(e.target.value)}
             className="w-full bg-neutral-900 border-2 border-neutral-800 rounded-2xl p-4 text-lg font-bold focus:border-orange-500 focus:outline-none transition-colors"
-            placeholder="Enter Team B name"
+            placeholder="Enter Team B"
             id="team-b-input"
           />
         </div>
