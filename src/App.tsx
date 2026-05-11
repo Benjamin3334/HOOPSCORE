@@ -44,17 +44,21 @@ export default function App() {
   }, [vibrateEnabled]);
 
   const resetGame = () => {
-    setTeamA({ ...teamA, score: 0 });
-    setTeamB({ ...teamB, score: 0 });
+    setTeamA(prev => ({ ...prev, score: 0 }));
+    setTeamB(prev => ({ ...prev, score: 0 }));
     setQuarter(1);
     setTimeLeft(QUARTER_TIME);
     setTimerActive(false);
   };
 
   const startNewGame = (aName: string, bName: string) => {
-    setTeamA({ name: aName.trim() || 'Team A', score: 0 });
-    setTeamB({ name: bName.trim() || 'Team B', score: 0 });
-    resetGame();
+    const finalAName = aName.trim() || 'Team A';
+    const finalBName = bName.trim() || 'Team B';
+    setTeamA({ name: finalAName, score: 0 });
+    setTeamB({ name: finalBName, score: 0 });
+    setQuarter(1);
+    setTimeLeft(QUARTER_TIME);
+    setTimerActive(false);
     setCurrentScreen('scoreboard');
   };
 
