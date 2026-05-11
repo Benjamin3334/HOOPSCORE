@@ -114,6 +114,10 @@ export default function App() {
               storage.clearHistory();
               setHistory([]);
             }}
+            onDeleteMatch={(id) => {
+              storage.deleteMatch(id);
+              setHistory(storage.getHistory());
+            }}
           />
         )}
       </AnimatePresence>
@@ -345,7 +349,7 @@ function ScoreBtn({ label, onClick, className = "", isB = false }: any) {
   );
 }
 
-function HistoryScreen({ history, onBack, onClear }: { history: MatchSession[], onBack: () => void, onClear: () => void, key?: string }) {
+function HistoryScreen({ history, onBack, onClear, onDeleteMatch }: { history: MatchSession[], onBack: () => void, onClear: () => void, onDeleteMatch: (id: string) => void, key?: string }) {
   return (
     <motion.div 
       initial={{ opacity: 0, x: 20 }}
@@ -359,7 +363,7 @@ function HistoryScreen({ history, onBack, onClear }: { history: MatchSession[], 
           Back
         </button>
         <h1 className="text-xl font-black uppercase italic tracking-tighter">History</h1>
-        <button onClick={onClear} className="text-neutral-600 hover:text-red-500 transition-colors" id="btn-clear-history">
+        <button onClick={() => { if(confirm('Clear all history?')) onClear(); }} className="text-neutral-600 hover:text-red-500 transition-colors" id="btn-clear-history">
           <Trash2 className="w-5 h-5" />
         </button>
       </div>
@@ -374,12 +378,19 @@ function HistoryScreen({ history, onBack, onClear }: { history: MatchSession[], 
           </div>
         ) : (
           history.map((match) => (
-            <div key={match.id} className="bg-neutral-900/50 border border-neutral-800 rounded-3xl p-5 hover:border-neutral-700 transition-all group">
+            <div key={match.id} className="bg-neutral-900/50 border border-neutral-800 rounded-3xl p-5 hover:border-neutral-700 transition-all group relative">
+              <button 
+                onClick={() => { if(confirm('Delete this match?')) onDeleteMatch(match.id); }}
+                className="absolute top-4 right-4 p-2 text-neutral-700 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-all"
+                title="Delete Match"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
               <div className="flex justify-between items-center mb-4">
                 <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                   {new Date(match.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                 </span>
-                <CheckCircle2 className="w-4 h-4 text-green-500 opacity-50" />
+                <CheckCircle2 className="w-4 h-4 text-green-500 opacity-50 mr-8 md:mr-0" />
               </div>
               
               <div className="flex items-center justify-between">

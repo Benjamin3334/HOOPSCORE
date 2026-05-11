@@ -14,5 +14,10 @@ export const storage = {
   },
   clearHistory: () => {
     localStorage.removeItem(STORAGE_KEY);
+  },
+  deleteMatch: (id: string) => {
+    const history = storage.getHistory();
+    const newHistory = history.filter(m => m.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newHistory));
   }
 };
